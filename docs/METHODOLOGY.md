@@ -5,7 +5,7 @@
 1. Read explicit ratings in the range 1–5 and discard timestamps.
 2. Keep users with at least 50 ratings in the raw data (125,871 surviving rows).
 3. Within those rows, keep products with at least five ratings (65,290 rows, 1,540 users, 5,689 products).
-4. Explore rating and interaction distributions; rank products by average rating subject to minimum interaction counts (including 50 and 100 in examples).
+4. Explore rating and interaction distributions; rank products by average rating subject to strict interaction cutoffs (more than 50 or more than 100 in the two examples).
 5. Encode identifiers; use Surprise's 70/30 train/test split with `shuffle=False`. The `random_state=42` setting does not randomize an unshuffled split.
 6. Fit user KNN, item KNN, and biased SVD. The archived searches use three-fold CV over the **whole filtered dataset**, including ratings later used in the test set.
 7. Evaluate RMSE plus thresholded precision/recall at 10 and the harmonic mean of their macro averages. Predict example interactions and discuss recommendations.
@@ -23,7 +23,7 @@ The filter is sequential, not iterative. Some users have fewer than 50 retained 
 | SVD | 187 | defaults, random_state=1 |
 | Selected SVD | 205 | n_epochs=50, lr_all=0.005, reg_all=0.4, random_state=1 |
 
-Historical mode uses these configurations and preserves row order. String IDs can be passed directly to Surprise; the reconstruction omits label encoding because its internal mapping depends on interaction order, not the arbitrary label values. Historical mode preserves the original rounding convention. It does not rerun the costly original searches or promise identical search winners: their folds and some estimator initializations were not fully seeded.
+The separate command-line pipeline in historical mode uses these configurations and preserves row order. String IDs can be passed directly to Surprise; the reconstruction omits label encoding because its internal mapping depends on interaction order, not the arbitrary label values. Historical mode preserves the original rounding convention. It does not rerun the costly original searches or promise identical search winners: their folds and some estimator initializations were not fully seeded.
 
 ## Corrections to the archived narrative
 

@@ -1,119 +1,88 @@
-# Amazon Product Recommendation Study
+# Amazon Electronics Product Recommender
 
-A course-project portfolio by **Pablo Larenas** ([plarenas](https://github.com/plarenas)), exploring explicit-rating recommendations for electronics through popularity ranking, user-based and item-based collaborative filtering, and matrix factorization.
+**Pablo Larenas** · Applied data science coursework · Around March 2025
 
-This repository is a new, reproducible reconstruction of the submitted study. It includes an independent Python implementation, a fictional-data demo, and a critical review of the original experiment. Course templates, teaching materials, real user identifiers, and the original dataset are intentionally excluded.
+**[Read my full project notebook (PLC)](notebooks/PLC%20-%20Project_%20Amazon%20Product%20Recommendation%20System%20Full%20Code.ipynb)**  ·  [Run the synthetic demo](notebooks/amazon_recommendation_study.ipynb)
 
-**Project period:** approximately March 2025. Notebook execution logs include March 23, 2025; the exact submission date is unverified. The public reconstruction was prepared in December 2026 and is not presented as original 2025 code.
+How can an online store recommend electronics to a customer using only their previous product ratings?
 
-**Start with the [public study notebook](notebooks/amazon_recommendation_study.ipynb)** for a readable, executed walkthrough of the analysis, historical findings, and synthetic demo.
+I tackled this question in a practical recommendation systems assignment. The course supplied the business brief, the ratings file, a notebook template and a set of questions. In the scenario, I took the role of a data science manager at Amazon. My task was to analyze how customers rated products, compare recommendation methods and advise the team on which approach to pursue.
 
-## At a glance
+I completed the full-code version in Python. My notebook shows how I prepared the data, explored rating patterns, trained and tuned models, inspected individual predictions and explained my recommendation.
 
-- Examined **7,824,482 ratings**; a sequential activity filter retained **65,290 ratings**, **1,540 users**, and **5,689 products** in the archived study.
-- Compared neighborhood models and Surprise SVD using RMSE and thresholded precision/recall at 10.
-- Identified evaluation weaknesses, inconsistent narrative claims, and the limits of cold-start predictions.
-- Added deterministic execution, training-only cross-validation, aggregate reports, and focused correctness tests.
+## What I found
 
-**Skills demonstrated:** Python, exploratory analysis, collaborative filtering, matrix factorization, model evaluation, reproducibility, and responsible data handling. This is educational work, not an Amazon affiliation or production deployment.
+**How much data could I use for collaborative filtering?** I started with 7,824,482 ratings. I kept users with at least 50 ratings, then products with at least five ratings among those users. That left **65,290 ratings from 1,540 users across 5,689 products**. These filters focus the analysis on active reviewers and more frequently rated items.
 
-## Quick start
+**Can popular products serve as a starting point?** I ranked products by average rating and compared top-five lists using two cutoffs, more than 50 and more than 100 ratings. Five-star reviews accounted for 36,315 of the 65,290 retained ratings. The counts helped distinguish a high average backed by many reviews from one based on fewer observations.
 
-Use **Python 3.11**. Installation may require a C/C++ compiler because scikit-surprise includes compiled extensions. On macOS, install Apple's command-line developer tools if compilation fails; on Linux, a C/C++ build toolchain is needed. The pinned environment was validated on macOS arm64 and in Linux CI with Python 3.11; Windows is unverified.
+**Which model predicted ratings most accurately?** I compared user-based and item-based nearest neighbors with SVD matrix factorization. I used three-fold grid searches to explore model settings and evaluated the candidates on a 70/30 split.
+
+| Course experiment | RMSE ↓ | Precision@10 | Recall@10 | F1 |
+|---|---:|---:|---:|---:|
+| User KNN · cosine | 0.9265 | 0.825 | 0.749 | 0.785 |
+| User KNN · selected settings | 0.9268 | 0.825 | 0.749 | 0.785 |
+| Item KNN · cosine | 0.9272 | 0.825 | 0.749 | 0.785 |
+| Item KNN · selected settings | 0.9271 | 0.825 | 0.749 | 0.785 |
+| SVD · default settings | **0.8887** | 0.814 | 0.733 | 0.771 |
+| SVD · selected settings | 0.8893 | 0.821 | 0.741 | 0.779 |
+
+I recommended pursuing SVD. The saved results show a trade-off within that family. Default SVD had the lowest rating error, while the selected settings improved precision and recall. The ranking metrics consider only observed test ratings and use a 3.5-star threshold. [Metric definitions and model settings](docs/METHODOLOGY.md)
+
+## Follow-up evaluation
+
+A later review uncovered a limitation in my original experiment. Keeping the file in its original order put **19,582 of 19,587 test ratings** on products absent from training. The original grid searches also included the eventual test rows. This limits what the comparison can tell us about personalization.
+
+A separate experiment shuffled the split and restricted SVD tuning to the training set. Under that protocol, the selected SVD model reached **0.8904 RMSE**, compared with **0.9688** for a training-only item-mean baseline. Both scores come from the later evaluation. [See the full comparison and validation notes](docs/VALIDATION.md)
+
+## Data source
+
+I used the Amazon Electronics ratings file supplied for the assignment. Its four fields and 7,824,482 rows match the **Electronics → ratings only** subset of the [2014 Amazon product data published by Julian McAuley at UC San Diego](https://cseweb.ucsd.edu/~jmcauley/datasets/amazon/links.html). The collection is publicly listed for research and classroom projects. The course file contains user ID, product ID, rating and timestamp. I used the first three fields.
+
+The repository links to the public source and keeps individual rating records out of Git. To reproduce the course analysis, use the 2014 ratings-only version in its original order. The 5-core subset and later releases have different records.
+
+## Run the project
+
+The [PLC notebook](notebooks/PLC%20-%20Project_%20Amazon%20Product%20Recommendation%20System%20Full%20Code.ipynb) includes saved charts and results that you can read directly on GitHub. The [companion demo](notebooks/amazon_recommendation_study.ipynb) runs with 600 fictional ratings and requires no downloads of customer data.
+
+Use Python 3.11 and a C/C++ build toolchain for scikit-surprise. From the repository root, run the following commands.
 
 ```bash
 python3.11 -m venv .venv
 source .venv/bin/activate
 python -m pip install -r requirements-build.txt
 python -m pip install --no-build-isolation -r requirements.txt
-python -m unittest discover -s tests -v
-python -m recommender.experiment --output runs/demo.json
-```
-
-On Windows, activate with `.venv\Scripts\activate`. No dataset download, account, or secret is required. The default command creates **600 fictional ratings** and produces metrics and five illustrative recommendations. These demo scores are not Amazon results.
-
-A small, deterministic SVD parameter search is optional:
-
-```bash
-python -m recommender.experiment --tune --output runs/demo-tuned.json
-```
-
-## Interactive notebook
-
-After the quick-start installation:
-
-```bash
 python -m pip install -r requirements-notebook.txt
+python -m unittest discover -s tests -v
 python -m jupyterlab notebooks/amazon_recommendation_study.ipynb
 ```
 
-Select the Python kernel from this environment and run all cells. The committed outputs contain only synthetic data and reviewed aggregate results. The notebook is a new public reconstruction, not the original course submission. Its optional real-data section is disabled by default.
-
-For a fresh-kernel execution without opening Jupyter:
+For the full course notebook, place the headerless CSV at `data/raw/ratings_Electronics.csv` and run these commands in the same environment.
 
 ```bash
+python -m pip install -r requirements-plc.txt
+python -m jupyterlab "notebooks/PLC - Project_ Amazon Product Recommendation System Full Code.ipynb"
+```
+
+The course notebook loads the entire CSV into memory. Its intermediate file goes into `runs/plc/`. The original grid searches are expensive and disabled by default. The saved configurations run directly. Local runs may display customer and product identifiers, so keep the resulting outputs private.
+
+<details>
+<summary>Command-line experiments and tests</summary>
+
+```bash
+# Run the synthetic example and its training-only SVD search
+python -m recommender.experiment --tune --output runs/demo.json
 python scripts/execute_notebook.py
+
+# Reproduce the six course configurations, then run the follow-up experiment
+python -m recommender.experiment --data data/raw/ratings_Electronics.csv --mode historical --output runs/historical.json
+python -m recommender.experiment --data data/raw/ratings_Electronics.csv --mode revised --tune --output runs/revised.json
 ```
 
-This saves a new executed copy under ignored `runs/`. CI also executes the notebook. The notebook requirements pin the main Jupyter packages; their transitive dependencies are not fully locked.
+The command-line pipeline also accepts a prefiltered file with the header `user_id,prod_id,rating` via `--format processed`. See [data processing](recommender/data.py), [experiments](recommender/experiment.py), [metrics](recommender/metrics.py) and [tests](tests/).
 
-## Historical results
+</details>
 
-The following numbers were transcribed from **saved execution outputs**, not from narrative comparison tables. They describe the archived evaluation, whose limitations matter when interpreting the scores.
+## About this edition
 
-| Model | RMSE | Precision@10 | Recall@10 | F1* |
-|---|---:|---:|---:|---:|
-| User KNN, cosine, k=40 / min_k=1 | 0.9265 | 0.825 | 0.749 | 0.785 |
-| User KNN, selected k=60 / min_k=4 | 0.9268 | 0.825 | 0.749 | 0.785 |
-| Item KNN, cosine, k=60 / min_k=4 | 0.9272 | 0.825 | 0.749 | 0.785 |
-| Item KNN, selected MSD, k=30 / min_k=6 | 0.9271 | 0.825 | 0.749 | 0.785 |
-| SVD, default parameters, seed=1 | **0.8887** | 0.814 | 0.733 | 0.771 |
-| SVD, selected parameters | 0.8893 | 0.821 | 0.741 | 0.779 |
-
-\* Harmonic mean of macro-averaged precision and recall, after rounding each to three decimals. It is not the average of per-user F1 scores. Relevant and recommended ratings use a threshold of 3.5; ranking is restricted to each user's observed test ratings.
-
-**Interpretation:** default SVD had the lowest recorded RMSE. The selected SVD configuration improved precision and recall, but did **not** improve RMSE. No conversion, revenue, retention, or production impact was measured. All six models’ displayed metrics were reproduced locally from the supplied raw file. The reconstructed historical split has **99.9745% unknown test-item ratings**, which substantially limits the interpretation. See [methodology and corrections](docs/METHODOLOGY.md) and [validation](docs/VALIDATION.md).
-
-## Run with your own authorized data
-
-Obtain the appropriate dataset independently and check its terms. The archive resembles the **2014 Electronics ratings-only** dataset listed by [McAuley Lab](https://cseweb.ucsd.edu/~jmcauley/datasets/amazon/links.html); matching dimensions do not establish a verified chain of custody or redistribution permission. Do not substitute the 2018 release and expect the same results.
-
-Place your local file under `data/` (ignored by Git). Raw CSV has **no header**, with columns `user_id,product_id,rating,timestamp`. Timestamps are ignored. No data are downloaded or uploaded by the program.
-
-```bash
-# Reconstruct the archived split and six recorded model configurations.
-python -m recommender.experiment --data data/ratings_Electronics.csv \
-  --mode historical --output runs/historical.json
-
-# New shuffled evaluation on the same activity-selected cohort.
-python -m recommender.experiment --data data/ratings_Electronics.csv \
-  --mode revised --tune --output runs/revised.json
-```
-
-For an already prepared CSV with the exact header `user_id,prod_id,rating`, add `--format processed`; this skips activity filtering. Historical reproduction requires the same records **and row order**. The original grid searches are not rerun: historical mode uses their saved selected parameters. The new tuning option uses a smaller grid on training data only.
-
-Reports contain aggregate metrics, unknown-user/item fractions, input SHA-256, and package versions. Real identifiers and absolute input paths are not exported. Full-data runs need more time and memory than the demo; item-neighborhood similarity storage grows quadratically with item count.
-
-## Repository guide
-
-| Path | Purpose |
-|---|---|
-| [Study notebook](notebooks/amazon_recommendation_study.ipynb) | Executed analysis, demo, historical evidence, and optional local reproduction |
-| `recommender/data.py` | Validate local data, sequential activity filtering, fictional demo |
-| `recommender/experiment.py` | Models, split protocols, training-only tuning, report generation |
-| `recommender/metrics.py` | Explicit metric definitions and zero-denominator handling |
-| `tests/` | Hand-calculated metrics, filtering, leakage boundary, unknown items, recommendations |
-| `reports/` | Reviewed aggregate validation outputs; no source records |
-| [Methodology](docs/METHODOLOGY.md) | Original protocol, corrected interpretations, remaining limitations |
-| [Provenance](docs/PROVENANCE.md) | Authorship evidence, chronology, exclusions, and rights |
-| [Validation](docs/VALIDATION.md) | What was actually executed and verified |
-
-## Limitations and next steps
-
-The historical split preserves input order and the original tuning used the full cohort, including eventual test ratings. Historical scores are therefore not a clean estimate of generalization. The revised mode isolates tuning to training data, but still uses an activity-selected cohort and a random interaction split; it does not simulate future behavior or remove selection bias. Evaluation only ranks observed held-out ratings, not the full product catalog. A missing user-item interaction is not itself proof of a new user or product. Future work should add temporal validation, catalog-wide ranking, and explicit warm/cold-start slices.
-
-## Attribution and contributions
-
-Pablo Larenas identifies the supplied archive as his course project. The archive contains completed work alongside instructor-provided scaffolding; it does not independently establish sole authorship of every cell. This public code and documentation were newly prepared with AI assistance for reproducibility and publication. [Provenance](docs/PROVENANCE.md) distinguishes those contributions.
-
-The MIT license applies to the new repository code and documentation, excluding third-party rights, linked datasets, and omitted course materials. Do not contribute private data, course handouts, secrets, or identifiable review records. Run the tests and describe any change to the evaluation protocol when proposing improvements.
+The PLC notebook is my course work. Its public edition keeps my analysis, seven original figures and written conclusions, with later review notes clearly labeled. The synthetic demo, reproducibility tools and follow-up evaluation were added with AI assistance in December 2026. [Publication history and credits](docs/PROVENANCE.md)

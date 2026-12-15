@@ -1,0 +1,4 @@
+# Optional plotting and original encoding dependencies for the PLC edition.
+matplotlib==3.10.0
+seaborn==0.13.2
+scikit-learn==1.6.1

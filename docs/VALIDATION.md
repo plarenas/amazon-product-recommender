@@ -45,10 +45,16 @@ Synthetic outputs demonstrate that the pipeline runs; they are not evidence of r
 
 ## Publication checks and limits
 
-The outgoing Git files were reviewed for source-data identifiers, private paths, email addresses, credential patterns, unresolved scaffold placeholders, and excluded formats. Only new source, tests, documentation, dependency files, CI configuration, and aggregate JSON reports are included. Git commit attribution uses the owner's GitHub no-reply address.
+The outgoing Git files were reviewed for source-data identifiers, private paths, email addresses, credential patterns, unresolved scaffold placeholders, and excluded formats. The later PLC edition received the additional checks below. Git commit attribution uses the owner's GitHub no-reply address.
 
 An automated GitHub Actions workflow runs the tests and synthetic tuned demo on Linux after publication. Its live status is visible in the repository's Actions tab; this document records local validation, not a promise that every future workflow passes. The original full grid searches, original notebooks as-is, temporal validation, catalog-wide ranking, and business outcomes were not reproduced or validated.
 
-## Public notebook validation
+## Separate synthetic notebook validation
 
-The new public study notebook executed all nine code cells successfully in a fresh Python kernel. Its saved outputs contain only synthetic interactions and reviewed aggregate tables; the optional local-data branch was disabled. Notebook requirements passed the dependency consistency check. CI now includes fresh-kernel notebook execution in addition to the existing tests and demo.
+The synthetic demo notebook executed all nine code cells successfully in a fresh Python kernel. Its saved outputs contain only synthetic interactions and reviewed aggregate tables; the optional local-data branch was disabled. Notebook requirements passed the dependency consistency check. CI now includes fresh-kernel notebook execution in addition to the existing tests and demo.
+
+## PLC submission validation
+
+The public PLC edition passed notebook format validation. Its code cells ran sequentially as Python in an isolated local project directory with the supplied 7,824,482-row CSV. Preprocessing produced a byte-for-byte match to the archived intermediate CSV. The six fitted model configurations reproduced all 24 displayed metric values. The run used the sorted-label fallback. The optional plotting packages, scikit-learn encoder path and three full parameter searches were not exercised in this check.
+
+The seven retained figures were visually reviewed for identifying labels and compared with the saved image data. Historical tables and conclusions remain part of the original analysis. Where prose conflicts with execution output, refer to the [review](METHODOLOGY.md). GitHub Actions runs the synthetic demo and tests. The private ratings file stays local.
