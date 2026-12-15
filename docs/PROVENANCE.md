@@ -10,7 +10,7 @@ The completed artifact demonstrates applied preprocessing, exploratory analysis,
 
 ## New public reconstruction
 
-The public Python modules, tests, and explanatory documents were newly written with AI assistance in December 2026 after reviewing the archived methodology. They are not copies of the learner notebooks or the complete original submission. Model configurations and aggregate facts are recorded separately from interpretation. The maintained demo, data validation, report format, and revised evaluation were added during publication preparation and must not be attributed to March 2025.
+The public notebook, Python modules, tests, and explanatory documents were newly written with AI assistance in December 2026 after reviewing the archived methodology. They are not copies of the learner notebooks or the complete original submission. Model configurations and aggregate facts are recorded separately from interpretation. The maintained demo, data validation, report format, and revised evaluation were added during publication preparation and must not be attributed to March 2025.
 
 The MIT license covers the new repository materials to the extent the maintainer holds rights. It does not license Amazon data, teaching materials, or third-party packages; those retain their own terms. No institutional endorsement, course completion certificate, or grade is asserted.
 
@@ -33,3 +33,7 @@ Private filesystem/Drive paths, email addresses, logs, and original user/product
 The archive contains a headerless four-column Electronics ratings file with 7,824,482 records. This matches the format and size listed for the 2014 Amazon Electronics ratings-only release at [McAuley Lab](https://cseweb.ucsd.edu/~jmcauley/datasets/amazon/links.html). This is a source-identification inference, not verified download provenance. No download manifest or redistribution grant was found in the archive. Obtain data independently and comply with the provider's terms.
 
 The synthetic demo is generated from scratch from a fixed random seed. It is not a sample, anonymized extract, or transformation of Amazon records.
+
+## Public notebook
+
+`notebooks/amazon_recommendation_study.ipynb` is an independently written walkthrough of the reviewed study. It is not a sanitized facsimile of the original submission and does not reproduce the instructor prompts. Saved outputs are from the synthetic demo and the reviewed aggregate reports. The optional local-data cell is disabled in the published version.

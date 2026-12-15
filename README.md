@@ -6,6 +6,8 @@ This repository is a new, reproducible reconstruction of the submitted study. It
 
 **Project period:** approximately March 2025. Notebook execution logs include March 23, 2025; the exact submission date is unverified. The public reconstruction was prepared in December 2026 and is not presented as original 2025 code.
 
+**Start with the [public study notebook](notebooks/amazon_recommendation_study.ipynb)** for a readable, executed walkthrough of the analysis, historical findings, and synthetic demo.
+
 ## At a glance
 
 - Examined **7,824,482 ratings**; a sequential activity filter retained **65,290 ratings**, **1,540 users**, and **5,689 products** in the archived study.
@@ -17,7 +19,7 @@ This repository is a new, reproducible reconstruction of the submitted study. It
 
 ## Quick start
 
-Use **Python 3.11**. Installation may require a C/C++ compiler because scikit-surprise includes compiled extensions. On macOS, install Apple's command-line developer tools if compilation fails; on Linux, a C/C++ build toolchain is needed. The pinned environment was validated on macOS arm64 with Python 3.11; other platforms are unverified.
+Use **Python 3.11**. Installation may require a C/C++ compiler because scikit-surprise includes compiled extensions. On macOS, install Apple's command-line developer tools if compilation fails; on Linux, a C/C++ build toolchain is needed. The pinned environment was validated on macOS arm64 and in Linux CI with Python 3.11; Windows is unverified.
 
 ```bash
 python3.11 -m venv .venv
@@ -35,6 +37,25 @@ A small, deterministic SVD parameter search is optional:
 ```bash
 python -m recommender.experiment --tune --output runs/demo-tuned.json
 ```
+
+## Interactive notebook
+
+After the quick-start installation:
+
+```bash
+python -m pip install -r requirements-notebook.txt
+python -m jupyterlab notebooks/amazon_recommendation_study.ipynb
+```
+
+Select the Python kernel from this environment and run all cells. The committed outputs contain only synthetic data and reviewed aggregate results. The notebook is a new public reconstruction, not the original course submission. Its optional real-data section is disabled by default.
+
+For a fresh-kernel execution without opening Jupyter:
+
+```bash
+python scripts/execute_notebook.py
+```
+
+This saves a new executed copy under ignored `runs/`. CI also executes the notebook. The notebook requirements pin the main Jupyter packages; their transitive dependencies are not fully locked.
 
 ## Historical results
 
@@ -77,6 +98,7 @@ Reports contain aggregate metrics, unknown-user/item fractions, input SHA-256, a
 
 | Path | Purpose |
 |---|---|
+| [Study notebook](notebooks/amazon_recommendation_study.ipynb) | Executed analysis, demo, historical evidence, and optional local reproduction |
 | `recommender/data.py` | Validate local data, sequential activity filtering, fictional demo |
 | `recommender/experiment.py` | Models, split protocols, training-only tuning, report generation |
 | `recommender/metrics.py` | Explicit metric definitions and zero-denominator handling |

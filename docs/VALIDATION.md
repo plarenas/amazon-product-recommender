@@ -48,3 +48,7 @@ Synthetic outputs demonstrate that the pipeline runs; they are not evidence of r
 The outgoing Git files were reviewed for source-data identifiers, private paths, email addresses, credential patterns, unresolved scaffold placeholders, and excluded formats. Only new source, tests, documentation, dependency files, CI configuration, and aggregate JSON reports are included. Git commit attribution uses the owner's GitHub no-reply address.
 
 An automated GitHub Actions workflow runs the tests and synthetic tuned demo on Linux after publication. Its live status is visible in the repository's Actions tab; this document records local validation, not a promise that every future workflow passes. The original full grid searches, original notebooks as-is, temporal validation, catalog-wide ranking, and business outcomes were not reproduced or validated.
+
+## Public notebook validation
+
+The new public study notebook executed all nine code cells successfully in a fresh Python kernel. Its saved outputs contain only synthetic interactions and reviewed aggregate tables; the optional local-data branch was disabled. Notebook requirements passed the dependency consistency check. CI now includes fresh-kernel notebook execution in addition to the existing tests and demo.
