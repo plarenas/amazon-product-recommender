@@ -1,0 +1,101 @@
+{
+  "mode": "revised",
+  "ratings": 600,
+  "users": 40,
+  "items": 30,
+  "train_ratings": 420,
+  "test_ratings": 180,
+  "split_seed": 42,
+  "shuffle": true,
+  "k": 10,
+  "threshold": 3.5,
+  "test_unknown_user_fraction": 0.0,
+  "test_unknown_item_fraction": 0.0,
+  "tuning": {
+    "parameters": {
+      "n_epochs": 20,
+      "lr_all": 0.005,
+      "reg_all": 0.4,
+      "random_state": 1
+    },
+    "cv_rmse": 1.1153179993396616,
+    "cv_input_rows": 420
+  },
+  "metrics": {
+    "item_mean_baseline": {
+      "rmse": 1.0096707435613652,
+      "mae": 0.8194959442766464,
+      "precision_at_10": 0.1375,
+      "recall_at_10": 0.09583333333333333,
+      "f1_of_macro_precision_recall": 0.11294642857142857,
+      "prediction_fallback_fraction": 0.0
+    },
+    "user_knn": {
+      "rmse": 1.013769365542216,
+      "mae": 0.8231286466910477,
+      "precision_at_10": 0.1375,
+      "recall_at_10": 0.09583333333333333,
+      "f1_of_macro_precision_recall": 0.11294642857142857,
+      "prediction_fallback_fraction": 0.0
+    },
+    "item_knn": {
+      "rmse": 0.9835855857279596,
+      "mae": 0.7837970932009186,
+      "precision_at_10": 0.0475,
+      "recall_at_10": 0.1,
+      "f1_of_macro_precision_recall": 0.06440677966101695,
+      "prediction_fallback_fraction": 0.0
+    },
+    "svd": {
+      "rmse": 0.9829006789152346,
+      "mae": 0.784177795837962,
+      "precision_at_10": 0.175,
+      "recall_at_10": 0.12708333333333335,
+      "f1_of_macro_precision_recall": 0.14724137931034484,
+      "prediction_fallback_fraction": 0.0
+    },
+    "svd_train_cv": {
+      "rmse": 0.9703035065144886,
+      "mae": 0.7752298883536979,
+      "precision_at_10": 0.125,
+      "recall_at_10": 0.08333333333333333,
+      "f1_of_macro_precision_recall": 0.1,
+      "prediction_fallback_fraction": 0.0
+    }
+  },
+  "data": {
+    "kind": "synthetic_demo",
+    "seed": 42,
+    "not_a_reproduction_of_course_results": true
+  },
+  "environment": {
+    "python": "3.11.15",
+    "numpy": "1.26.4",
+    "pandas": "2.2.3",
+    "scipy": "1.14.1",
+    "scikit-surprise": "1.1.4",
+    "joblib": "1.4.2"
+  },
+  "demo_recommendations": [
+    {
+      "item": "demo_item_008",
+      "estimated_rating": 3.9167
+    },
+    {
+      "item": "demo_item_012",
+      "estimated_rating": 3.8927
+    },
+    {
+      "item": "demo_item_005",
+      "estimated_rating": 3.8797
+    },
+    {
+      "item": "demo_item_009",
+      "estimated_rating": 3.5476
+    },
+    {
+      "item": "demo_item_026",
+      "estimated_rating": 3.4045
+    }
+  ]
+}

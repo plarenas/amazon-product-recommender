@@ -1,0 +1,80 @@
+{
+  "mode": "revised",
+  "ratings": 65290,
+  "users": 1540,
+  "items": 5689,
+  "train_ratings": 45703,
+  "test_ratings": 19587,
+  "split_seed": 42,
+  "shuffle": true,
+  "k": 10,
+  "threshold": 3.5,
+  "test_unknown_user_fraction": 0.0,
+  "test_unknown_item_fraction": 0.0,
+  "tuning": {
+    "parameters": {
+      "n_epochs": 50,
+      "lr_all": 0.005,
+      "reg_all": 0.4,
+      "random_state": 1
+    },
+    "cv_rmse": 0.9135356476273023,
+    "cv_input_rows": 45703
+  },
+  "metrics": {
+    "item_mean_baseline": {
+      "rmse": 0.9687977702021954,
+      "mae": 0.7042214452911423,
+      "precision_at_10": 0.863911668168026,
+      "recall_at_10": 0.7932631777515987,
+      "f1_of_macro_precision_recall": 0.8270814837372825,
+      "prediction_fallback_fraction": 0.0
+    },
+    "user_knn": {
+      "rmse": 1.024957046063815,
+      "mae": 0.7232339156951327,
+      "precision_at_10": 0.8597417658083009,
+      "recall_at_10": 0.7832613679747548,
+      "f1_of_macro_precision_recall": 0.8197215181708327,
+      "prediction_fallback_fraction": 0.09363353244498902
+    },
+    "item_knn": {
+      "rmse": 0.9766950865104274,
+      "mae": 0.734228528091581,
+      "precision_at_10": 0.8341412211764444,
+      "recall_at_10": 0.7908531049668526,
+      "f1_of_macro_precision_recall": 0.8119205884415627,
+      "prediction_fallback_fraction": 0.3792821769541022
+    },
+    "svd": {
+      "rmse": 0.898933919564273,
+      "mae": 0.6605947632927863,
+      "precision_at_10": 0.8597163979747134,
+      "recall_at_10": 0.797203426629066,
+      "f1_of_macro_precision_recall": 0.8272806544016482,
+      "prediction_fallback_fraction": 0.0
+    },
+    "svd_train_cv": {
+      "rmse": 0.8904426254494217,
+      "mae": 0.6602599874262914,
+      "precision_at_10": 0.8621827726524381,
+      "recall_at_10": 0.7999029791018879,
+      "f1_of_macro_precision_recall": 0.8298760369578697,
+      "prediction_fallback_fraction": 0.0
+    }
+  },
+  "data": {
+    "kind": "locally_supplied_data",
+    "input_sha256": "bd5dfc0bbfb5506902e1f7ce066e1a18fe76d215a586c61325695464ee791b71",
+    "input_rows": 65290,
+    "preprocessed": true
+  },
+  "environment": {
+    "python": "3.11.15",
+    "numpy": "1.26.4",
+    "pandas": "2.2.3",
+    "scipy": "1.14.1",
+    "scikit-surprise": "1.1.4",
+    "joblib": "1.4.2"
+  }
+}

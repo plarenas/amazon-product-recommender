@@ -1,0 +1,89 @@
+{
+  "mode": "historical",
+  "ratings": 65290,
+  "users": 1540,
+  "items": 5689,
+  "train_ratings": 45703,
+  "test_ratings": 19587,
+  "split_seed": 42,
+  "shuffle": false,
+  "k": 10,
+  "threshold": 3.5,
+  "test_unknown_user_fraction": 0.00015316281206922958,
+  "test_unknown_item_fraction": 0.9997447286465513,
+  "metrics": {
+    "item_mean_baseline": {
+      "rmse": 0.9265767450625604,
+      "mae": 0.744496510982982,
+      "precision_at_10": 0.825,
+      "recall_at_10": 0.749,
+      "f1_of_macro_precision_recall": 0.785,
+      "prediction_fallback_fraction": 0.9997447286465513
+    },
+    "user_knn": {
+      "rmse": 0.9265278563811253,
+      "mae": 0.7444682721972394,
+      "precision_at_10": 0.825,
+      "recall_at_10": 0.749,
+      "f1_of_macro_precision_recall": 0.785,
+      "prediction_fallback_fraction": 0.9997447286465513
+    },
+    "user_knn_historical_parameters": {
+      "rmse": 0.9267933471370167,
+      "mae": 0.7446278305253513,
+      "precision_at_10": 0.825,
+      "recall_at_10": 0.749,
+      "f1_of_macro_precision_recall": 0.785,
+      "prediction_fallback_fraction": 0.9999489457293103
+    },
+    "item_knn": {
+      "rmse": 0.9271522693227154,
+      "mae": 0.7447504761237541,
+      "precision_at_10": 0.825,
+      "recall_at_10": 0.749,
+      "f1_of_macro_precision_recall": 0.785,
+      "prediction_fallback_fraction": 0.999795782917241
+    },
+    "item_knn_historical_parameters": {
+      "rmse": 0.9271480558587933,
+      "mae": 0.7447440690042278,
+      "precision_at_10": 0.825,
+      "recall_at_10": 0.749,
+      "f1_of_macro_precision_recall": 0.785,
+      "prediction_fallback_fraction": 0.999795782917241
+    },
+    "svd": {
+      "rmse": 0.8887134366793906,
+      "mae": 0.6832756355427537,
+      "precision_at_10": 0.814,
+      "recall_at_10": 0.733,
+      "f1_of_macro_precision_recall": 0.771,
+      "prediction_fallback_fraction": 0.0
+    },
+    "svd_historical_parameters": {
+      "rmse": 0.8892822758782617,
+      "mae": 0.6872040446823797,
+      "precision_at_10": 0.821,
+      "recall_at_10": 0.741,
+      "f1_of_macro_precision_recall": 0.779,
+      "prediction_fallback_fraction": 0.0
+    }
+  },
+  "data": {
+    "kind": "locally_supplied_data",
+    "input_sha256": "a8e5b66b7f5371d1659ff88ae4acec91604125d6850f4f7e1c418120f2f9c16c",
+    "input_rows": 7824482,
+    "after_user_filter": 125871,
+    "min_user": 50,
+    "min_item": 5,
+    "preprocessed": false
+  },
+  "environment": {
+    "python": "3.11.15",
+    "numpy": "1.26.4",
+    "pandas": "2.2.3",
+    "scipy": "1.14.1",
+    "scikit-surprise": "1.1.4",
+    "joblib": "1.4.2"
+  }
+}
